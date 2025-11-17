@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Footer (Custom CSS)</title>
+    <!-- Load Lucide Icons for social media icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* 1. Global Setup & Typography */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background-color: #f3f4f6; /* bg-gray-100 */
+      }
+
+      /* 2. Footer Styling */
+      .footer-base {
+        color: #fff;
+        padding-top: 2.5rem; /* pt-10 */
+        margin-top: auto; /* mt-auto */
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-2xl */
+      }
+
+      /* 3. Background and Overlay */
+      .footer-bg-container {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .footer-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: #fff;
+        opacity: 0.9;
+      }
+
+      /* 4. Content Wrapper */
+      .footer-content-wrapper {
+        position: relative;
+        max-width: 1280px; /* max-w-7xl */
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 1rem; /* px-4 */
+        font-size: 0.875rem; /* text-sm */
+        padding-top: 2rem; /* pt-8 */
+        padding-bottom: 1rem; /* pb-4 */
+      }
+
+      @media (min-width: 640px) {
+        /* sm breakpoint */
+        .footer-content-wrapper {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        } /* sm:px-6 */
+      }
+
+      @media (min-width: 1024px) {
+        /* lg breakpoint */
+        .footer-content-wrapper {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        } /* lg:px-8 */
+      }
+
+      /* 5. Navigation Grid */
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* grid-cols-2 */
+        gap: 2rem 1.5rem; /* gap-y-8 gap-x-6 */
+        padding-bottom: 2.5rem; /* pb-10 */
+        border-bottom: 1px solid #d1d5db; /* border-b border-gray-300 */
+      }
+
+      @media (min-width: 768px) {
+        /* md breakpoint */
+        .footer-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        } /* md:grid-cols-4 */
+      }
+
+      @media (min-width: 1024px) {
+        /* lg breakpoint */
+        .footer-grid {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        } /* lg:grid-cols-8 */
+      }
+
+      /* 6. Column Headings and Links */
+      .column-title a {
+        color: #111827; /* text-gray-900 */
+        font-weight: 700; /* font-bold */
+        text-transform: uppercase;
+        letter-spacing: 0.05em; /* tracking-wider */
+        font-size: 1rem; /* text-base */
+        margin-bottom: 1rem; /* mb-4 */
+        display: block; /* Ensure it's clickable */
+        transition: color 0.3s ease;
+        text-decoration: none; /* Removed underline */
+      }
+
+      .column-title a:hover {
+        color: #4f46e5; /* hover:text-indigo-600 */
+        text-decoration: underline; /* Optional: Re-add underline on hover for visibility */
+      }
+
+      .footer-link-group a {
+        display: block;
+        color: #374151; /* text-gray-700 */
+        transition: color 0.3s ease; /* transition-colors */
+        padding: 0.25rem 0;
+        text-decoration: none; /* Removed underline */
+      }
+
+      .footer-link-group a:hover {
+        color: #4f46e5; /* hover:text-indigo-600 */
+        text-decoration: underline; /* Optional: Re-add underline on hover for visibility */
+      }
+
+      /* 7. Social Media Links */
+      .social-links {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 0; /* py-6 */
+        border-bottom: 1px solid #d1d5db; /* border-b border-gray-300 */
+        gap: 1rem; /* space-y-4 */
+      }
+
+      .social-links a {
+        color: #374151; /* text-gray-700 */
+        transition: color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem; /* space-x-2 */
+        text-decoration: none; /* Removed underline */
+      }
+
+      .social-links a:hover {
+        color: #4f46e5; /* hover:text-indigo-600 */
+        /* No underline on hover for cleaner look on social icons */
+      }
+
+      .social-divider {
+        color: #9ca3af; /* text-gray-400 */
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        /* md breakpoint */
+        .social-links {
+          flex-direction: row;
+          gap: 0;
+        }
+        .social-links a {
+          margin-left: 1rem;
+          margin-right: 1rem;
+        }
+        .social-divider {
+          display: block;
+        }
+      }
+
+      /* 8. Accreditation Strip */
+      .accreditation-strip {
+        background-color: #fff;
+        padding: 1.5rem 0; /* py-6 */
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06); /* shadow-inner */
+      }
+
+      .logo-container {
+        position: relative;
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        gap: 1rem; /* gap-4 */
+      }
+
+      .accreditation-logo {
+        width: 3rem; /* w-12 */
+        height: 3rem; /* h-12 */
+        object-fit: contain;
+        border-radius: 0.5rem; /* rounded-lg */
+      }
+
+      .accreditation-logo[alt="NEASC Logo"] {
+        width: 5rem; /* w-20 */
+        height: 2.5rem; /* h-10 */
+      }
+
+      @media (min-width: 768px) {
+        /* md breakpoint */
+        .accreditation-logo {
+          width: 4rem; /* md:w-16 */
+          height: 4rem; /* md:h-16 */
+        }
+        .accreditation-logo[alt="NEASC Logo"] {
+          width: 6rem; /* md:w-24 */
+          height: 3rem; /* md:h-12 */
+        }
+      }
+
+      /* 9. WhatsApp Button */
+      .whatsapp-btn {
+        position: absolute;
+        right: 1rem; /* right-4 */
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #10b981; /* bg-green-500 */
+        border-radius: 9999px; /* rounded-full */
+        padding: 0.5rem; /* p-2 */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -2px rgba(0, 0, 0, 0.06); /* shadow-lg */
+        transition: background-color 0.3s ease;
+      }
+
+      .whatsapp-btn:hover {
+        background-color: #059669; /* hover:bg-green-600 */
+      }
+
+      @media (min-width: 768px) {
+        /* md breakpoint for static positioning */
+        .whatsapp-btn {
+          position: static;
+          transform: none;
+          margin-left: 1.5rem; /* md:ml-6 */
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!--
+    *** START OF FOOTER CONTENT ***
+-->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "#" },
+                { label: "Leadership and Governance", href: "#" },
+                { label: "Faculty", href: "#" },
+                { label: "Infrastructure", href: "#" },
+                { label: "Affiliations & Accreditation", href: "#" },
+                { label: "Awards & Honors", href: "#" },
+                { label: "Testimonials", href: "#" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "#" },
+                { label: "Technology", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Library", href: "#" },
+                { label: "Sports", href: "#" },
+                { label: "Arts", href: "#" },
+                { label: "List of Books & Stationery", href: "#" },
+                { label: "Assessment Promotion", href: "#" },
+                { label: "Results", href: "#" },
+                { label: "Academic Calendar", href: "#" },
+                { label: "Beyond Academics", href: "#" },
+              ];
+
+              const linksStudentLife = [
+                { label: "Annual Camps", href: "#" },
+                { label: "Service Learning", href: "#" },
+                { label: "Student Council", href: "#" },
+                { label: "Founder's Day", href: "#" },
+                { label: "International Expeditions", href: "#" },
+                { label: "Calendar", href: "#" },
+                { label: "Summer Camp", href: "#" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "#" },
+                { label: "Portals", href: "#" },
+                { label: "Alumni", href: "#" },
+                { label: "AWS Prodigies", href: "#" },
+                { label: "Merchandise", href: "#" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                { label: "Festival of the Year", href: "#" },
+                { label: "Magazine", href: "#" },
+                { label: "Media Coverage", href: "gallery.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "#" },
+                { label: "Transport Facility", href: "#" },
+                { label: "Procedure", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Scholarship", href: "#" },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Enquire Now", href: "#" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "index-2.html" },
+                { label: "Fee Structure", href: "#" },
+                { label: "Transport Facility", href: "#" },
+                { label: "Procedure", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Scholarship", href: "#" },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Enquire Now", href: "#" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Enquire Now", href: "#" },
+                { label: "Work With Us", href: "#" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script>
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn("Community", "#", linksCommunity);
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn("News & Events", "#", linksNewsEvents);
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "index-2.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Kindergarten",
+                  "index-4.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+    <!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
